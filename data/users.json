@@ -1,5 +1,20 @@
 [
   {
+    "username": "admin\",\r\n    \"password\": \"admin\",\r\n    \"role\": \"ADMIN",
+    "password": "",
+    "role": ""
+  },
+  {
+    "username": "seller\",\r\n    \"password\": \"seller\",\r\n    \"role\": \"SELLER",
+    "password": "",
+    "role": ""
+  },
+  {
+    "username": "buyer\",\r\n    \"password\": \"buyer\",\r\n    \"role\": \"BUYER",
+    "password": "",
+    "role": ""
+  },
+  {
     "username": "admin",
     "password": "admin",
     "role": "ADMIN"

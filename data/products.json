@@ -1,10 +1,10 @@
 [
   {
     "id": "P001",
-    "name": "Nasi Rebus",
+    "name": "Nasi Goreng",
     "price": 15000.0,
     "description": "Nasi goreng spesial dengan telur",
-    "stock": 16,
+    "stock": 20,
     "category": "MAKANAN"
   },
   {
@@ -20,7 +20,7 @@
     "name": "Ayam Bakar",
     "price": 25000.0,
     "description": "Ayam bakar bumbu rujak",
-    "stock": 7,
+    "stock": 10,
     "category": "MAKANAN"
   },
   {
@@ -57,9 +57,9 @@
   },
   {
     "id": "P008",
-    "name": "Pisang rebus",
+    "name": "Pisang Goreng",
     "price": 8000.0,
-    "description": "Pisang goreng khas ngawi",
+    "description": "Pisang goreng keju coklat",
     "stock": 20,
     "category": "SNACK"
   }

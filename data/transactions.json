@@ -1,0 +1,123 @@
+[
+  {
+    "id": "4E22060B",
+    "cardNumber": "JC -0001",
+    "tiketJenis": "",
+    "kategori": "Dewasa",
+    "amount": 0.0,
+    "jumlah": 1,
+    "timestamp": 1767606132738,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605323
+  },
+  {
+    "id": "CF9F45B7",
+    "cardNumber": "JC-2015",
+    "tiketJenis": "Tiket Puncak",
+    "kategori": "Anak",
+    "amount": 6000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605323
+  },
+  {
+    "id": "427B270C",
+    "cardNumber": "JC-8154",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Dewasa",
+    "amount": 8000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605323
+  },
+  {
+    "id": "ADA92343",
+    "cardNumber": "JC-2847",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Anak",
+    "amount": 3000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605323
+  },
+  {
+    "id": "F7A880DD",
+    "cardNumber": "JC-2847",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Anak",
+    "amount": 3000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605324
+  },
+  {
+    "id": "FBBDB4A9",
+    "cardNumber": "JC-9988",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Anak",
+    "amount": 3000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605324
+  },
+  {
+    "id": "19DC2EBC",
+    "cardNumber": "JC-8476",
+    "tiketJenis": "Tiket Puncak",
+    "kategori": "Mahasiswa",
+    "amount": 13000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767596605324
+  },
+  {
+    "id": "961F461E",
+    "cardNumber": "JC-1111",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Mahasiswa",
+    "amount": 5000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Dandy",
+    "tanggalBeli": 1767596712304
+  },
+  {
+    "id": "7F801141",
+    "cardNumber": "JC-0001",
+    "tiketJenis": "Tiket Puncak",
+    "kategori": "Dewasa",
+    "amount": 24000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Dandy",
+    "tanggalBeli": 1767603003890
+  },
+  {
+    "id": "12EA46BA",
+    "cardNumber": "JC-5000",
+    "tiketJenis": "Tiket Puncak",
+    "kategori": "Dewasa",
+    "amount": 24000.0,
+    "jumlah": 1,
+    "timestamp": 1767606132739,
+    "namaPembeli": "Dandy",
+    "tanggalBeli": 1767603446980
+  },
+  {
+    "id": "5025C816",
+    "cardNumber": "JC-4113",
+    "tiketJenis": "Tiket Museum",
+    "kategori": "Mahasiswa",
+    "amount": 5000.0,
+    "jumlah": 1,
+    "timestamp": 1767606194872,
+    "namaPembeli": "Umum",
+    "tanggalBeli": 1767606194872
+  }
+]

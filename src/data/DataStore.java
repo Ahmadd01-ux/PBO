@@ -1,9 +1,10 @@
 package data;
 
-import model.Product;
-import model.User;
-import model.Order;
-import model.Category;
+import model.JakCard;
+import model.Tiket;
+import model.TiketPuncak;
+import model.TiketMuseum;
+import model.Transaksi;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -12,19 +13,18 @@ import java.util.Optional;
 
 public class DataStore {
     private static DataStore instance;
-    private List<User> users;
-    private List<Product> products;
-    private List<Order> orders;
+    private List<JakCard> cards;
+    private List<Tiket> tickets;
+    private List<Transaksi> transactions;
 
     private static final String DATA_DIR = "data";
-    private static final String USERS_FILE = DATA_DIR + "/users.json";
-    private static final String PRODUCTS_FILE = DATA_DIR + "/products.json";
-    private static final String ORDERS_FILE = DATA_DIR + "/orders.json";
+    private static final String CARDS_FILE = DATA_DIR + "/cards.json";
+    private static final String TRANSACTIONS_FILE = DATA_DIR + "/transactions.json";
 
     private DataStore() {
-        users = new ArrayList<>();
-        products = new ArrayList<>();
-        orders = new ArrayList<>();
+        cards = new ArrayList<>();
+        tickets = new ArrayList<>();
+        transactions = new ArrayList<>();
 
         // Create data directory if not exists
         new File(DATA_DIR).mkdirs();
@@ -47,23 +47,27 @@ public class DataStore {
 
     private boolean loadAllData() {
         try {
-            File usersFile = new File(USERS_FILE);
-            File productsFile = new File(PRODUCTS_FILE);
-            File ordersFile = new File(ORDERS_FILE);
+            File cardsFile = new File(CARDS_FILE);
+            File transactionsFile = new File(TRANSACTIONS_FILE);
 
-            if (!usersFile.exists() || !productsFile.exists()) {
+            // Load cards if exists
+            if (cardsFile.exists()) {
+                cards = JsonHelper.readCards(CARDS_FILE);
+            } else {
                 return false; // No saved data, need to seed
             }
 
-            // Load users
-            users = JsonHelper.readUsers(USERS_FILE);
+            // Load transactions if exists
+            if (transactionsFile.exists()) {
+                transactions = JsonHelper.readTransactions(TRANSACTIONS_FILE);
+            }
 
-            // Load products
-            products = JsonHelper.readProducts(PRODUCTS_FILE);
-
-            // Load orders (may not exist yet)
-            if (ordersFile.exists()) {
-                orders = JsonHelper.readOrders(ORDERS_FILE, products);
+            // ✅ IMPORTANT: Always seed tickets (not persisted in JSON)
+            if (tickets.isEmpty()) {
+                // Tiket Puncak: Dewasa 24k, Mahasiswa 13k, Anak 6k
+                tickets.add(new TiketPuncak("Tiket Puncak", 24000, 13000, 6000));
+                // Tiket Museum: Dewasa 8k, Mahasiswa 5k, Anak 3k
+                tickets.add(new TiketMuseum("Tiket Museum", 8000, 5000, 3000));
             }
 
             System.out.println("Data loaded from JSON files successfully!");
@@ -77,14 +81,11 @@ public class DataStore {
 
     public void saveAllData() {
         try {
-            // Save users
-            JsonHelper.writeUsers(users, USERS_FILE);
+            // Save cards
+            JsonHelper.writeCards(cards, CARDS_FILE);
 
-            // Save products
-            JsonHelper.writeProducts(products, PRODUCTS_FILE);
-
-            // Save orders
-            JsonHelper.writeOrders(orders, ORDERS_FILE);
+            // Save transactions
+            JsonHelper.writeTransactions(transactions, TRANSACTIONS_FILE);
 
             System.out.println("Data saved to JSON files!");
         } catch (Exception e) {
@@ -96,149 +97,77 @@ public class DataStore {
     // ==================== Seed Data ====================
 
     private void seedData() {
-        // Users
-        users.add(new User("admin", "admin", "ADMIN"));
-        users.add(new User("seller", "seller", "SELLER"));
-        users.add(new User("buyer", "buyer", "BUYER"));
+        // Seed a sample JakCard for Monas
+        cards.add(new JakCard("JC-0001", 70000)); // Increased to 70k for better testing
 
-        // Products with categories
-        products.add(
-                new Product("P001", "Nasi Goreng", 15000, "Nasi goreng spesial dengan telur", 20, Category.MAKANAN));
-        products.add(new Product("P002", "Mie Goreng", 12000, "Mie goreng pedas manis", 15, Category.MAKANAN));
-        products.add(new Product("P003", "Ayam Bakar", 25000, "Ayam bakar bumbu rujak", 10, Category.MAKANAN));
-        products.add(new Product("P004", "Es Teh Manis", 5000, "Teh manis dingin segar", 50, Category.MINUMAN));
-        products.add(new Product("P005", "Es Jeruk", 7000, "Jeruk peras segar", 40, Category.MINUMAN));
-        products.add(new Product("P006", "Kopi Susu", 12000, "Kopi susu gula aren", 30, Category.MINUMAN));
-        products.add(new Product("P007", "Kentang Goreng", 10000, "Kentang goreng krispy", 25, Category.SNACK));
-        products.add(new Product("P008", "Pisang Goreng", 8000, "Pisang goreng keju coklat", 20, Category.SNACK));
+        // ✅ Seed tickets (these are NOT persisted to JSON)
+        // Tiket Puncak: Dewasa 24k, Mahasiswa 13k, Anak 6k
+        tickets.add(new TiketPuncak("Tiket Puncak", 24000, 13000, 6000));
+        // Tiket Museum: Dewasa 8k, Mahasiswa 5k, Anak 3k
+        tickets.add(new TiketMuseum("Tiket Museum", 8000, 5000, 3000));
 
         System.out.println("Initial data seeded!");
     }
 
-    // ==================== Authentication ====================
 
-    public User authenticate(String username, String password) {
-        return users.stream()
-                .filter(u -> u.getUsername().equals(username) && u.getPassword().equals(password))
-                .findFirst()
-                .orElse(null);
+    // ==================== JakCard Methods ====================
+
+    public List<JakCard> getCards() {
+        return new ArrayList<>(cards);
     }
 
-    // ==================== Product Methods ====================
-
-    public List<Product> getProducts() {
-        return products;
+    public JakCard findCardByNumber(String number) {
+        return cards.stream().filter(c -> c.getCardNumber().equals(number)).findFirst().orElse(null);
     }
 
-    public List<Product> getProductsByCategory(Category category) {
-        List<Product> result = new ArrayList<>();
-        for (Product p : products) {
-            if (p.getCategory() == category) {
-                result.add(p);
-            }
-        }
-        return result;
-    }
-
-    public List<Product> searchProducts(String keyword) {
-        List<Product> result = new ArrayList<>();
-        String lower = keyword.toLowerCase();
-        for (Product p : products) {
-            if (p.getName().toLowerCase().contains(lower) ||
-                    p.getDescription().toLowerCase().contains(lower)) {
-                result.add(p);
-            }
-        }
-        return result;
-    }
-
-    public void addProduct(Product p) {
-        products.add(p);
-        saveAllData();
-    }
-
-    public void removeProduct(Product p) {
-        products.remove(p);
-        saveAllData();
-    }
-
-    public void updateProduct(Product oldProduct, Product newProduct) {
-        int index = products.indexOf(oldProduct);
-        if (index >= 0) {
-            products.set(index, newProduct);
+    public void addCard(JakCard card) {
+        if (findCardByNumber(card.getCardNumber()) == null) {
+            cards.add(card);
             saveAllData();
         }
     }
 
-    public void updateProductStock(String productId, int quantitySold) {
-        Optional<Product> p = products.stream().filter(prod -> prod.getId().equals(productId)).findFirst();
-        p.ifPresent(product -> {
-            product.setStock(product.getStock() - quantitySold);
-            saveAllData();
-        });
-    }
-
-    // ==================== Order Methods ====================
-
-    public List<Order> getOrders() {
-        return orders;
-    }
-
-    public void addOrder(Order o) {
-        orders.add(o);
-        saveAllData();
-    }
-
-    public void updateOrderStatus() {
-        saveAllData();
-    }
-
-    // ==================== User Management ====================
-
-    public List<User> getUsers() {
-        return users;
-    }
-
-    public void addUser(User u) {
-        users.add(u);
-        saveAllData();
-    }
-
-    public void removeUser(User u) {
-        users.remove(u);
-        saveAllData();
-    }
-
-    public void updateUser(User oldUser, User newUser) {
-        int index = users.indexOf(oldUser);
-        if (index >= 0) {
-            users.set(index, newUser);
+    public void updateCard(JakCard card) {
+        JakCard existing = findCardByNumber(card.getCardNumber());
+        if (existing != null) {
+            existing.setBalance(card.getBalance());
             saveAllData();
         }
     }
 
-    public boolean usernameExists(String username) {
-        return users.stream().anyMatch(u -> u.getUsername().equals(username));
+    // ==================== Tiket Methods ====================
+
+    public List<Tiket> getTickets() {
+        return new ArrayList<>(tickets);
     }
 
-    // ==================== Statistics ====================
+    // ==================== Transaksi Methods ====================
 
-    public double getTotalSales() {
-        return orders.stream()
-                .filter(o -> o.getStatus() == model.OrderStatus.DELIVERED)
-                .mapToDouble(Order::getTotalAmount)
-                .sum();
+    public List<Transaksi> getTransactions() {
+        return new ArrayList<>(transactions);
     }
 
-    public int getTotalOrdersDelivered() {
-        return (int) orders.stream()
-                .filter(o -> o.getStatus() == model.OrderStatus.DELIVERED)
-                .count();
+    public void addTransaction(Transaksi t) {
+        transactions.add(t);
+        saveAllData();
     }
 
-    public int getPendingOrdersCount() {
-        return (int) orders.stream()
-                .filter(o -> o.getStatus() == model.OrderStatus.PENDING)
-                .count();
+    // ==================== Card Operations ====================
+
+    public void topUpCard(String cardNumber, double amount) {
+        JakCard c = findCardByNumber(cardNumber);
+        if (c != null) {
+            c.topUp(amount);
+            updateCard(c);
+        }
+    }
+
+    public boolean chargeCard(String cardNumber, double amount) {
+        JakCard c = findCardByNumber(cardNumber);
+        if (c != null && c.deduct(amount)) {
+            updateCard(c);
+            return true;
+        }
+        return false;
     }
 }
